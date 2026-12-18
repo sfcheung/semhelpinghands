@@ -178,7 +178,7 @@ ab := a*b
 # Should set bootstrap to at least 2000 in real studies
 fit <- sem(model, data = dat, fixed.x = FALSE,
            se = "boot",
-           bootstrap = 100)
+           bootstrap = 50)
 summary(fit)
 
 std <- standardizedSolution_boot_ci(fit)
