@@ -1,6 +1,8 @@
 # Changelog
 
-## semhelpinghands 0.1.15.1
+## semhelpinghands 0.1.16
+
+CRAN release: 2026-12-19
 
 ### Miscellaneous
 
@@ -9,6 +11,12 @@
   by
   [`packageVersion()`](https://rdrr.io/r/utils/packageDescription.html)
   in some tests and checks. (0.1.15.1)
+
+### Minor Fixes
+
+- Fixed a warning from
+  [`fitMeasures_by_models()`](https://sfcheung.github.io/semhelpinghands/reference/fitMeasures_by_models.md)
+  when the list has four or more models. (0.1.15.2)
 
 ## semhelpinghands 0.1.15
 

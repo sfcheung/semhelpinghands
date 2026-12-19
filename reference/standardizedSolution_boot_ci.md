@@ -178,9 +178,9 @@ ab := a*b
 # Should set bootstrap to at least 2000 in real studies
 fit <- sem(model, data = dat, fixed.x = FALSE,
            se = "boot",
-           bootstrap = 100)
+           bootstrap = 50)
 summary(fit)
-#> lavaan 0.7-3 ended normally after 1 iteration
+#> lavaan 0.7-4 ended normally after 1 iteration
 #> 
 #>   Estimator                                         ML
 #>   Optimization method                           NLMINB
@@ -202,43 +202,43 @@ summary(fit)
 #> Parameter Estimates:
 #> 
 #>   Standard errors                            Bootstrap
-#>   Number of requested bootstrap draws              100
-#>   Number of successful bootstrap draws             100
+#>   Number of requested bootstrap draws               50
+#>   Number of successful bootstrap draws              50
 #> 
 #> Regressions:
 #>                    Estimate  Std.Err  z-value  P(>|z|)
 #>   m ~                                                 
-#>     x          (a)    0.569    0.325    1.749    0.080
+#>     x          (a)    0.569    0.293    1.942    0.052
 #>   y ~                                                 
-#>     m          (b)    0.219    0.146    1.495    0.135
+#>     m          (b)    0.219    0.147    1.490    0.136
 #> 
 #> Variances:
 #>                    Estimate  Std.Err  z-value  P(>|z|)
-#>    .m                 0.460    0.086    5.381    0.000
-#>    .y                 0.570    0.110    5.178    0.000
-#>     x                 0.078    0.012    6.782    0.000
+#>    .m                 0.460    0.083    5.556    0.000
+#>    .y                 0.570    0.109    5.229    0.000
+#>     x                 0.078    0.013    5.924    0.000
 #> 
 #> Defined Parameters:
 #>                    Estimate  Std.Err  z-value  P(>|z|)
-#>     ab                0.125    0.125    0.997    0.319
+#>     ab                0.125    0.106    1.171    0.241
 #> 
 
 std <- standardizedSolution_boot_ci(fit)
 std
 #>   lhs op rhs label est.std    se      z pvalue ci.lower ci.upper boot.ci.lower
-#> 1   m  ~   x     a   0.229 0.124  1.845  0.065   -0.041    0.454        -0.041
-#> 2   y  ~   m     b   0.198 0.114  1.736  0.083   -0.024    0.464        -0.024
-#> 3   m ~~   m         0.948 0.057 16.599  0.000    0.793    1.000         0.793
-#> 4   y ~~   y         0.961 0.052 18.434  0.000    0.785    1.000         0.785
+#> 1   m  ~   x     a   0.229 0.119  1.914  0.056   -0.025    0.462        -0.025
+#> 2   y  ~   m     b   0.198 0.110  1.794  0.073   -0.005    0.492        -0.005
+#> 3   m ~~   m         0.948 0.054 17.558  0.000    0.786    1.000         0.786
+#> 4   y ~~   y         0.961 0.056 17.219  0.000    0.758    0.999         0.758
 #> 5   x ~~   x         1.000 0.000     NA     NA    1.000    1.000            NA
-#> 6  ab := a*b    ab   0.045 0.043  1.053  0.292   -0.007    0.164        -0.007
+#> 6  ab := a*b    ab   0.045 0.038  1.198  0.231   -0.006    0.151        -0.006
 #>   boot.ci.upper boot.se
-#> 1         0.454   0.125
-#> 2         0.464   0.115
-#> 3         1.000   0.057
-#> 4         1.000   0.052
+#> 1         0.462   0.121
+#> 2         0.492   0.112
+#> 3         1.000   0.055
+#> 4         0.999   0.056
 #> 5            NA      NA
-#> 6         0.164   0.043
+#> 6         0.151   0.038
 
 # Print in a friendly format with only standardized solution
 print(std, output = "text")
@@ -249,25 +249,25 @@ print(std, output = "text")
 #>   Confidence interval                        Bootstrap
 #>   Confidence Level                               95.0%
 #>   Standardization Type                         std.all
-#>   Number of requested bootstrap draws              100
-#>   Number of successful bootstrap draws             100
+#>   Number of requested bootstrap draws               50
+#>   Number of successful bootstrap draws              50
 #> 
 #> Regressions:
 #>                Standardized  Std.Err ci.lower ci.upper
 #>   m ~                                                 
-#>     x          (a)    0.229    0.125   -0.041    0.454
+#>     x          (a)    0.229    0.121   -0.025    0.462
 #>   y ~                                                 
-#>     m          (b)    0.198    0.115   -0.024    0.464
+#>     m          (b)    0.198    0.112   -0.005    0.492
 #> 
 #> Variances:
 #>                Standardized  Std.Err ci.lower ci.upper
-#>    .m                 0.948    0.057    0.793    1.000
-#>    .y                 0.961    0.052    0.785    1.000
+#>    .m                 0.948    0.055    0.786    1.000
+#>    .y                 0.961    0.056    0.758    0.999
 #>     x                 1.000       NA       NA       NA
 #> 
 #> Defined Parameters:
 #>                Standardized  Std.Err ci.lower ci.upper
-#>     ab                0.045    0.043   -0.007    0.164
+#>     ab                0.045    0.038   -0.006    0.151
 #> 
 
 # Print in a friendly format with both unstandardized
@@ -277,36 +277,36 @@ print(std, output = "text", standardized_only = FALSE)
 #> Parameter Estimates:
 #> 
 #>   Standard errors                            Bootstrap
-#>   Number of requested bootstrap draws              100
-#>   Number of successful bootstrap draws             100
+#>   Number of requested bootstrap draws               50
+#>   Number of successful bootstrap draws              50
 #> 
 #> Regressions:
 #>                    Estimate  Std.Err  z-value  P(>|z|) ci.lower ci.upper
 #>   m ~                                                                   
-#>     x          (a)    0.569    0.325    1.749    0.080   -0.098    1.261
+#>     x          (a)    0.569    0.293    1.942    0.052   -0.056    1.165
 #>   y ~                                                                   
-#>     m          (b)    0.219    0.146    1.495    0.135   -0.020    0.613
+#>     m          (b)    0.219    0.147    1.490    0.136   -0.002    0.725
 #>  Standardized ci.std.lower ci.std.upper Std.Err.std
 #>                                                    
-#>     0.229       -0.041        0.454        0.125   
+#>     0.229       -0.025        0.462        0.121   
 #>                                                    
-#>     0.198       -0.024        0.464        0.115   
+#>     0.198       -0.005        0.492        0.112   
 #> 
 #> Variances:
 #>                    Estimate  Std.Err  z-value  P(>|z|) ci.lower ci.upper
-#>    .m                 0.460    0.086    5.381    0.000    0.279    0.623
-#>    .y                 0.570    0.110    5.178    0.000    0.345    0.775
-#>     x                 0.078    0.012    6.782    0.000    0.055    0.101
+#>    .m                 0.460    0.083    5.556    0.000    0.247    0.593
+#>    .y                 0.570    0.109    5.229    0.000    0.341    0.792
+#>     x                 0.078    0.013    5.924    0.000    0.052    0.102
 #>  Standardized ci.std.lower ci.std.upper Std.Err.std
-#>     0.948        0.793        1.000        0.057   
-#>     0.961        0.785        1.000        0.052   
+#>     0.948        0.786        1.000        0.055   
+#>     0.961        0.758        0.999        0.056   
 #>     1.000           NA           NA           NA   
 #> 
 #> Defined Parameters:
 #>                    Estimate  Std.Err  z-value  P(>|z|) ci.lower ci.upper
-#>     ab                0.125    0.125    0.997    0.319   -0.019    0.501
+#>     ab                0.125    0.106    1.171    0.241   -0.019    0.440
 #>  Standardized ci.std.lower ci.std.upper Std.Err.std
-#>     0.045       -0.007        0.164        0.043   
+#>     0.045       -0.006        0.151        0.038   
 #> 
 
 # plot_boot() can be used to examine the bootstrap estimates

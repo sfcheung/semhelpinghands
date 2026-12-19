@@ -1,6 +1,6 @@
 # semhelpinghands
 
-(Version 0.1.15.1 updated on 2026-11-02, [release
+(Version 0.1.16 updated on 2026-12-18, [release
 history](https://sfcheung.github.io/semhelpinghands/news/index.html))
 
 This package is an assortment of time-saving helper functions for doing

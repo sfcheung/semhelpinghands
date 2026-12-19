@@ -114,8 +114,8 @@ fit_h
 #> lavaan::lavaan(model = HS.model, data = HolzingerSwineford1939, 
 #>     model.type = "cfa", cmd = "cfa", int.ov.free = TRUE, int.lv.free = FALSE, 
 #>     auto.fix.first = TRUE, auto.fix.single = TRUE, auto.var = TRUE, 
-#>     auto.cov.lv.x = TRUE, auto.cov.y = TRUE, auto.th = TRUE, 
-#>     auto.delta = TRUE, auto.efa = TRUE)
+#>     auto.cov.lv.x = TRUE, auto.cov.y = TRUE, auto.cov.rv = TRUE, 
+#>     auto.th = TRUE, auto.delta = TRUE, auto.efa = TRUE)
 #> The number of iterations: 29 
 #> The minimization history for the first 10 iterations:
 #>    iteration     f visual=~x2 visual=~x3 textual=~x5 textual=~x6 x1~~x1 x2~~x2

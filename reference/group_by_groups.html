@@ -15,7 +15,7 @@ rows."><meta property="og:image" content="https://sfcheung.github.io/semhelpingh
 
     <a class="navbar-brand me-2" href="../index.html">semhelpinghands</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.15.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.16</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -185,7 +185,7 @@ the class <code>est_table</code>.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Group them by groups</span></span></span>
 <span class="r-in"><span><span class="fu">group_by_groups</span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   lhs op rhs est_City.Beta est_City.Alpha</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   lhs op rhs est_City Beta est_City Alpha</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1   m  ~   x         0.636          0.418</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2   y  ~   m         0.469          0.277</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 3   m ~~   m         0.530          0.413</span>
@@ -198,7 +198,7 @@ the class <code>est_table</code>.</p>
 <span class="r-in"><span><span class="co"># Can also work on a parameter estimates table</span></span></span>
 <span class="r-in"><span><span class="co"># To have group labels, need to supply the fit object</span></span></span>
 <span class="r-in"><span><span class="fu">group_by_groups</span><span class="op">(</span><span class="va">est</span>, fit <span class="op">=</span> <span class="va">fit</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   lhs op rhs est_City.Beta est_City.Alpha</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   lhs op rhs est_City Beta est_City Alpha</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1   m  ~   x         0.636          0.418</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2   y  ~   m         0.469          0.277</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 3   m ~~   m         0.530          0.413</span>
@@ -211,14 +211,14 @@ the class <code>est_table</code>.</p>
 <span class="r-in"><span><span class="co"># Can be used with some other functions in semhelpinghands</span></span></span>
 <span class="r-in"><span><span class="co"># when used on a parameter estimates table</span></span></span>
 <span class="r-in"><span><span class="fu">group_by_groups</span><span class="op">(</span><span class="fu"><a href="filter_by.html">filter_by</a></span><span class="op">(</span><span class="va">est</span>, op <span class="op">=</span> <span class="st">"~"</span><span class="op">)</span>, fit <span class="op">=</span> <span class="va">fit</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   lhs op rhs est_City.Beta est_City.Alpha</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   lhs op rhs est_City Beta est_City Alpha</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1   m  ~   x         0.636          0.418</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2   y  ~   m         0.469          0.277</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Also support piping</span></span></span>
 <span class="r-in"><span><span class="va">est</span> <span class="op">|&gt;</span> <span class="fu"><a href="filter_by.html">filter_by</a></span><span class="op">(</span>op <span class="op">=</span> <span class="st">"~"</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
 <span class="r-in"><span>       <span class="fu">group_by_groups</span><span class="op">(</span>fit <span class="op">=</span> <span class="va">fit</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   lhs op rhs est_City.Beta est_City.Alpha</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   lhs op rhs est_City Beta est_City Alpha</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1   m  ~   x         0.636          0.418</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2   y  ~   m         0.469          0.277</span>
 <span class="r-in"><span></span></span>

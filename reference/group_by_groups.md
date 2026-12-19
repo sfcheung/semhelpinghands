@@ -122,7 +122,7 @@ fit <- sem(model, data = dat, fixed.x = FALSE,
 
 # Group them by groups
 group_by_groups(fit)
-#>   lhs op rhs est_City.Beta est_City.Alpha
+#>   lhs op rhs est_City Beta est_City Alpha
 #> 1   m  ~   x         0.636          0.418
 #> 2   y  ~   m         0.469          0.277
 #> 3   m ~~   m         0.530          0.413
@@ -135,7 +135,7 @@ group_by_groups(fit)
 # Can also work on a parameter estimates table
 # To have group labels, need to supply the fit object
 group_by_groups(est, fit = fit)
-#>   lhs op rhs est_City.Beta est_City.Alpha
+#>   lhs op rhs est_City Beta est_City Alpha
 #> 1   m  ~   x         0.636          0.418
 #> 2   y  ~   m         0.469          0.277
 #> 3   m ~~   m         0.530          0.413
@@ -148,14 +148,14 @@ group_by_groups(est, fit = fit)
 # Can be used with some other functions in semhelpinghands
 # when used on a parameter estimates table
 group_by_groups(filter_by(est, op = "~"), fit = fit)
-#>   lhs op rhs est_City.Beta est_City.Alpha
+#>   lhs op rhs est_City Beta est_City Alpha
 #> 1   m  ~   x         0.636          0.418
 #> 2   y  ~   m         0.469          0.277
 
 # Also support piping
 est |> filter_by(op = "~") |>
        group_by_groups(fit = fit)
-#>   lhs op rhs est_City.Beta est_City.Alpha
+#>   lhs op rhs est_City Beta est_City Alpha
 #> 1   m  ~   x         0.636          0.418
 #> 2   y  ~   m         0.469          0.277
 ```

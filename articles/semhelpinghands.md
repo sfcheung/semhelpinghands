@@ -21,7 +21,7 @@ library(semhelpinghands)
 #> 
 #>     sort_by
 library(lavaan)
-#> This is lavaan 0.7-3
+#> This is lavaan 0.7-4
 #> lavaan is FREE software! Please report any bugs.
 ```
 
