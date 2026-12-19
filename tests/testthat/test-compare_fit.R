@@ -56,3 +56,14 @@ test_that("fitMeasures_by_models", {
                                output = "text")
   expect_true(length(dim(tmp)) == 2)
 })
+
+test_that("fitMeasures_by_models: Four models", {
+  expect_silent(
+    tmp <- fitMeasures_by_models(list(fit1 = fit1,
+                                      fit2_mlr = fit2_mlr,
+                                      fit2_mlr2 = fit2_mlr,
+                                      fit2_mlr3 = fit2_mlr))
+  )
+  expect_true(all(c("fit1", "fit2_mlr", "fit2_mlr2", "fit2_mlr3") %in%
+                    colnames(tmp)))
+})

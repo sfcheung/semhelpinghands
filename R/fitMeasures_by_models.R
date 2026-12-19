@@ -78,6 +78,9 @@ fitMeasures_by_models <- function(object_list,
     if (is.null(names(object_list))) {
         stop("object_list must be a named list.")
       }
+    if (anyDuplicated(names(object_list))) {
+        stop("object_list must have unique names.")
+      }
     fm_args <- list(...)
     utils::modifyList(fm_args,
                       list(output = "vector"))
@@ -89,11 +92,20 @@ fitMeasures_by_models <- function(object_list,
                                   fm_args1)
                         },
                       fm_args = fm_args)
-    out0 <- lapply(fm_list, function(xx) {
-                    data.frame(short_name = names(xx),
-                               long_name = rep("", length(xx)),
-                               value = xx)
-                  })
+    list_names <- names(object_list)
+    short_names <- unique(unlist(lapply(fm_list, names),
+                                use.names = FALSE))
+    out0 <- lapply(
+              seq_along(fm_list),
+              function(i) {
+                xx <- fm_list[[i]]
+                out_i <- data.frame(
+                  short_name = names(xx),
+                  long_name = rep("", length(xx)),
+                  value = xx)
+                names(out_i)[3] <- list_names[i]
+                out_i
+              })
     `%mergefm%` <- function(x, y) {
                       merge(x, y,
                             by = c("short_name", "long_name"),
@@ -101,7 +113,6 @@ fitMeasures_by_models <- function(object_list,
                             sort = FALSE)
                     }
     out <- Reduce(`%mergefm%`, out0)
-    colnames(out)[-c(1, 2)] <- names(out0)
     long_names <- lavaan_fit_measures_names(long_names = TRUE)
     long_names <- long_names[names(long_names) %in% out$short_name]
     out <- out[match(names(long_names), out$short_name), ]
